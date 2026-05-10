@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safelete — Smart Safety for Youth Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080a0d;
+    --ink: #0e1117;
+    --surface: #141820;
+    --card: #1a2030;
+    --border: rgba(255,255,255,0.08);
+    --accent: #00e5ff;
+    --accent2: #7c8fa8;
+    --white: #f4f6f9;
+    --muted: #7a8499;
+    --font-head: 'Barlow Condensed', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(8,10,13,0.95), transparent);
+    backdrop-filter: blur(4px);
+    transition: background 0.3s;
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-size: 22px; font-weight: 800;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--white); text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 36px; list-style: none; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  nav ul a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--accent); color: var(--black);
+    padding: 10px 22px; border-radius: 4px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: opacity 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 20px rgba(0,229,255,0.2);
+  }
+  .nav-cta:hover { opacity: 0.9; box-shadow: 0 0 36px rgba(0,229,255,0.45); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  #hero-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 60% 30%, rgba(0,229,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,92,0,0.05) 0%, transparent 60%),
+      var(--black);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-num {
+    position: absolute; right: -20px; top: 50%; transform: translateY(-60%);
+    font-family: var(--font-head); font-size: clamp(280px, 35vw, 480px);
+    font-weight: 900; line-height: 1; color: rgba(255,255,255,0.025);
+    pointer-events: none; user-select: none; z-index: 0; letter-spacing: -0.05em;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; width: 100%; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(68px, 11vw, 140px);
+    font-weight: 900; line-height: 0.9;
+    text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 32px;
+  }
+  h1 em { font-style: normal; color: var(--accent); position: relative; display: inline-block; }
+  h1 em::before, h1 em::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  h1 em::before {
+    color: var(--accent2); clip-path: polygon(0 0,100% 0,100% 38%,0 38%);
+    animation: glitch-a 4s infinite; animation-delay: 2s;
+  }
+  h1 em::after {
+    color: #fff; clip-path: polygon(0 62%,100% 62%,100% 100%,0 100%);
+    animation: glitch-b 4s infinite; animation-delay: 2s;
+  }
+  @keyframes glitch-a {
+    0%,90%,100% { transform: translate(0); opacity: 0; }
+    91% { transform: translate(-3px, 1px); opacity: 1; }
+    93% { transform: translate(3px, -1px); opacity: 1; }
+    95% { transform: translate(-1px, 0); opacity: 1; }
+    97% { transform: translate(2px, 0); opacity: 0; }
+  }
+  @keyframes glitch-b {
+    0%,90%,100% { transform: translate(0); opacity: 0; }
+    91% { transform: translate(3px, -1px); opacity: 1; }
+    93% { transform: translate(-2px, 1px); opacity: 1; }
+    95% { transform: translate(1px, 0); opacity: 1; }
+    97% { transform: translate(-3px, 0); opacity: 0; }
+  }
+  h1 .line2 { color: var(--muted); }
+
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: rgba(244,246,249,0.7);
+    max-width: 520px; width: 100%; line-height: 1.7; margin-bottom: 8px;
+  }
+  /* Typewriter line below hero sub */
+  .hero-type-line {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 36px; height: 20px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  #hero-type-out { font-weight: 500; }
+  #hero-cursor {
+    display: inline-block; width: 2px; height: 14px;
+    background: var(--accent); animation: blink 0.7s step-end infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--black);
+    padding: 16px 36px; border-radius: 3px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 40px rgba(0,229,255,0.25); display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 48px rgba(0,229,255,0.45); }
+  .btn-secondary {
+    color: var(--white); border: 1px solid rgba(255,255,255,0.2);
+    padding: 15px 36px; border-radius: 3px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 80px; z-index: 2;
+    display: flex; flex-direction: column; gap: 24px; align-items: flex-end;
+  }
+  .hero-stat-item { text-align: right; }
+  .hero-stat-num {
+    font-family: var(--font-head); font-size: 42px; font-weight: 900;
+    line-height: 1; color: var(--accent); letter-spacing: -0.02em;
+  }
+  .hero-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+  /* ── TICKER ── */
+  .ticker { background: var(--accent2); overflow: hidden; padding: 14px 0; }
+  .ticker:hover .ticker-inner { animation-play-state: paused; }
+  .ticker-inner {
+    display: flex; gap: 60px; white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); flex-shrink: 0;
+  }
+  .ticker-item::before { content: '●'; margin-right: 20px; opacity: 0.5; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+  }
+  h2 {
+    font-family: var(--font-head); font-size: clamp(44px, 6vw, 80px);
+    font-weight: 900; text-transform: uppercase; line-height: 0.95;
+    letter-spacing: -0.02em; margin-bottom: 24px;
+  }
+  .text-accent { color: var(--accent); }
+  .text-muted { color: var(--muted); }
+
+  /* ── REVEAL ON SCROLL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--ink); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 64px; }
+  .problem-issues { display: flex; flex-direction: column; gap: 0; }
+  .issue-row {
+    display: flex; align-items: flex-start; gap: 24px;
+    padding: 28px 0; border-bottom: 1px solid var(--border);
+  }
+  .issue-row:first-child { border-top: 1px solid var(--border); }
+  .issue-num { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--accent2); letter-spacing: 0.05em; padding-top: 3px; min-width: 28px; }
+  .issue-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .issue-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── NEURAL MESH VISUAL ── */
+  .problem-visual {
+    position: relative; height: 480px;
+    background: var(--card); border-radius: 12px; border: 1px solid var(--border);
+    overflow: hidden; cursor: pointer;
+  }
+  .problem-visual::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,229,255,0.3), transparent);
+    animation: scanLine 4s linear infinite; z-index: 3; pointer-events: none;
+  }
+  @keyframes scanLine { from { top: 0; } to { top: 100%; } }
+  .scan-lines-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+  }
+  #mesh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+  /* HUD overlays */
+  .mesh-hud {
+    position: absolute; z-index: 4; pointer-events: none;
+  }
+  .mesh-hud-tl {
+    top: 18px; left: 18px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .mesh-hud-br {
+    bottom: 18px; right: 18px; text-align: right;
+  }
+  .hud-label {
+    font-size: 9px; color: rgba(0,229,255,0.5); text-transform: uppercase;
+    letter-spacing: 0.15em; font-family: 'DM Sans', sans-serif;
+  }
+  .hud-val {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900;
+    color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+    transition: color 0.4s;
+  }
+  .hud-val.elevated { color: #7c8fa8; }
+  .hud-sub {
+    font-size: 10px; color: var(--muted); letter-spacing: 0.05em; margin-top: 2px;
+  }
+  .hud-window {
+    font-size: 9px; color: rgba(124,143,168,0.6); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-top: 8px;
+  }
+  .mesh-click-hint {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: rgba(122,132,153,0.4); text-transform: uppercase;
+    letter-spacing: 0.12em; z-index: 4; pointer-events: none;
+    transition: opacity 0.6s;
+  }
+  .mesh-status-row {
+    position: absolute; top: 18px; right: 18px; z-index: 4;
+    display: flex; align-items: center; gap: 6px; pointer-events: none;
+  }
+  .mesh-status-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+  @keyframes statusPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .mesh-status-text { font-size: 9px; color: rgba(0,229,255,0.5); text-transform: uppercase; letter-spacing: 0.12em; }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--black); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
+  .step {
+    background: var(--card); padding: 48px 36px;
+    position: relative; overflow: hidden; transition: background 0.3s;
+  }
+  .step:hover { background: var(--surface); }
+  .step-num {
+    font-family: var(--font-head); font-size: 100px; font-weight: 900;
+    color: rgba(255,255,255,0.04); line-height: 1; position: absolute; top: 16px; right: 20px;
+  }
+  .step-icon {
+    width: 52px; height: 52px; border-radius: 8px;
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 28px;
+  }
+  .step-title { font-family: var(--font-head); font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 12px; }
+  .step-desc { font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .step-accent-line { width: 40px; height: 3px; background: var(--accent); margin-bottom: 20px; }
+
+  /* ── FEATURES ── */
+  .features { background: var(--surface); }
+  .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 64px; }
+  .feature-card {
+    background: var(--card); padding: 40px;
+    border: 1px solid var(--border); transition: border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card:hover { border-color: rgba(0,229,255,0.3); }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+  .feature-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+  .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── FEATURE DASHBOARD UIs ── */
+  .feat-ui {
+    margin-top: 24px; border-radius: 10px;
+    background: rgba(8,10,13,0.6); border: 1px solid rgba(255,255,255,0.07);
+    overflow: hidden; font-family: var(--font-body);
+  }
+  .feat-ui-bar {
+    display: flex; align-items: center; gap: 6px; padding: 9px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.025);
+  }
+  .ui-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .ui-dot-r { background: rgba(255,255,255,0.15); }
+  .ui-dot-y { background: rgba(255,255,255,0.1); }
+  .ui-dot-g { background: rgba(0,229,255,0.4); }
+  .feat-ui-inner { padding: 14px; }
+
+  /* Alert card */
+  .alert-row {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(0,229,255,0.06); border: 1px solid rgba(0,229,255,0.14);
+    border-radius: 8px; padding: 11px 13px; margin-bottom: 8px;
+    position: relative; overflow: hidden;
+  }
+  .alert-pulse {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(0,229,255,0.1); border: 1.5px solid rgba(0,229,255,0.5);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .alert-pulse::after {
+    content: ''; position: absolute; inset: -5px; border-radius: 50%;
+    border: 1px solid rgba(0,229,255,0.3);
+    animation: alertPulse 2s ease-out infinite;
+  }
+  @keyframes alertPulse {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .alert-dot-inner { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .alert-body { flex: 1; }
+  .alert-title { font-size: 12px; font-weight: 500; color: var(--white); letter-spacing: 0.02em; }
+  .alert-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .alert-badge {
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    background: rgba(0,229,255,0.1); border-radius: 4px; padding: 2px 7px;
+    letter-spacing: 0.04em;
+  }
+  .alert-meta { display: flex; justify-content: space-between; padding: 0 2px; }
+  .alert-meta-item { font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
+  .alert-meta-val { font-size: 10px; color: rgba(244,246,249,0.55); }
+
+  /* Exposure chart */
+  .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .chart-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .chart-window { font-size: 10px; color: rgba(0,229,255,0.7); letter-spacing: 0.05em; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 4px; height: 56px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .bar-fill-animated {
+    width: 100%; border-radius: 3px 3px 0 0;
+    background: rgba(0,229,255,0.25); transition: height 1.2s cubic-bezier(.16,1,.3,1);
+    position: relative; overflow: hidden;
+  }
+  .bar-fill-animated.elevated { background: rgba(0,229,255,0.45); }
+  .bar-fill-animated.high { background: rgba(124,143,168,0.7); }
+  .bar-fill-animated::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: rgba(0,229,255,0.6); border-radius: 2px;
+  }
+  .bar-fill-animated.high::after { background: rgba(124,143,168,0.9); }
+  .bar-day { font-size: 9px; color: rgba(122,132,153,0.6); }
+  .chart-legend { display: flex; gap: 12px; margin-top: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); }
+  .legend-dot { width: 7px; height: 7px; border-radius: 2px; }
+
+  /* Helmet status */
+  .helmet-status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .helmet-status-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .helmet-status-val { font-size: 11px; color: rgba(244,246,249,0.55); font-weight: 500; }
+  .helmet-track {
+    width: 100%; height: 3px; background: rgba(255,255,255,0.05);
+    border-radius: 3px; overflow: hidden; margin-bottom: 10px;
+  }
+  .helmet-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(124,143,168,0.45));
+    width: 0; transition: width 1.4s cubic-bezier(.16,1,.3,1);
+  }
+  .helmet-reco {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px; padding: 8px 11px;
+  }
+  .helmet-reco-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(124,143,168,0.6); flex-shrink: 0; }
+  .helmet-reco-text { font-size: 11px; color: rgba(244,246,249,0.45); line-height: 1.4; }
+  .helmet-model { font-size: 10px; color: rgba(122,132,153,0.4); margin-bottom: 12px; }
+
+  /* Filter UI */
+  .filter-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 11px; border-radius: 7px; margin-bottom: 6px;
+    border: 1px solid transparent;
+  }
+  .filter-row.noise { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
+  .filter-row.impact { background: rgba(0,229,255,0.07); border-color: rgba(0,229,255,0.18); }
+  .filter-left { display: flex; align-items: center; gap: 9px; }
+  .filter-icon-wrap {
+    width: 26px; height: 26px; border-radius: 6px; display: flex;
+    align-items: center; justify-content: center; font-size: 13px;
+    background: rgba(255,255,255,0.05);
+  }
+  .filter-row.impact .filter-icon-wrap { background: rgba(0,229,255,0.1); }
+  .filter-name { font-size: 12px; color: rgba(244,246,249,0.5); }
+  .filter-row.impact .filter-name { color: var(--white); font-weight: 500; }
+  .filter-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; font-weight: 500;
+  }
+  .tag-filtered { background: rgba(255,255,255,0.06); color: rgba(122,132,153,0.7); }
+  .tag-alert { background: rgba(0,229,255,0.12); color: var(--accent); border: 1px solid rgba(0,229,255,0.25); }
+  .filter-divider { height: 1px; background: rgba(255,255,255,0.04); margin: 4px 0 10px; }
+  .filter-summary { display: flex; justify-content: space-between; padding: 0 2px; }
+  .filter-summary-item { font-size: 10px; color: var(--muted); }
+  .filter-summary-val { font-size: 10px; color: rgba(244,246,249,0.4); }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--ink); padding: 80px 48px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-head); font-size: clamp(48px, 6vw, 80px);
+    font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.03em;
+  }
+  .stat-label { font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 10px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5; }
+
+  /* ── EXPERTS ── */
+  .experts { background: var(--ink); }
+  .experts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 64px; }
+  .expert-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 40px; border-radius: 4px; position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .expert-card:hover { border-color: rgba(0,229,255,0.25); transform: translateY(-4px); }
+  .quote-mark {
+    font-family: var(--font-head); font-size: 80px; font-weight: 900;
+    color: var(--accent); line-height: 0.5; margin-bottom: 24px; display: block; opacity: 0.5;
+  }
+  .quote-text {
+    font-size: 17px; line-height: 1.7; font-weight: 300;
+    color: rgba(244,246,249,0.85); margin-bottom: 28px; font-style: italic;
+  }
+  .expert-info { display: flex; align-items: center; gap: 16px; }
+  .expert-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(0,229,255,0.15); border: 1px solid rgba(0,229,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .expert-name { font-size: 15px; font-weight: 500; }
+  .expert-title { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SPORTS ── */
+  .sports { background: var(--black); }
+  .sports-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .sport-pill {
+    font-family: var(--font-head); font-size: 18px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 12px 24px; border: 1px solid var(--border); border-radius: 100px;
+    color: var(--muted); transition: all 0.2s; cursor: pointer;
+  }
+  .sport-pill:hover { border-color: rgba(0,229,255,0.4); color: var(--accent); background: rgba(0,229,255,0.05); }
+  .sport-pill.active { color: var(--black); background: var(--accent); border-color: var(--accent); }
+
+  /* ── ROADMAP ── */
+  .roadmap { background: var(--surface); }
+  .roadmap-track {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 0; margin-top: 64px; position: relative;
+  }
+  .roadmap-track::before {
+    content: ''; position: absolute; top: 28px; left: 5%; right: 5%;
+    height: 1px; background: var(--border); z-index: 0;
+  }
+  .phase { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; }
+  .phase-dot {
+    width: 56px; height: 56px; border-radius: 50%; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 18px; font-weight: 800;
+    margin-bottom: 20px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .phase-dot:hover { transform: scale(1.15); }
+  .phase.done .phase-dot { background: var(--accent); color: var(--black); }
+  .phase.done .phase-dot:hover { box-shadow: 0 0 28px rgba(0,229,255,0.5); }
+  .phase.active .phase-dot { background: var(--accent2); color: var(--white); box-shadow: 0 0 24px rgba(124,143,168,0.4); animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 24px rgba(124,143,168,0.35); }
+    50% { box-shadow: 0 0 40px rgba(124,143,168,0.6); }
+  }
+  .phase.future .phase-dot { background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+  .phase-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .phase-name { font-size: 13px; font-weight: 500; color: var(--white); line-height: 1.4; }
+
+  /* ── CTA ── */
+  .cta-section { background: var(--black); padding: 140px 48px; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,229,255,0.07), transparent 70%);
+  }
+  .cta-section h2 { font-size: clamp(56px, 9vw, 120px); margin-bottom: 24px; }
+  .cta-sub { font-size: 18px; color: var(--muted); margin-bottom: 48px; max-width: 480px; width: 100%; margin-left: auto; margin-right: auto; }
+  .cta-form { display: flex; gap: 12px; max-width: 520px; width: 100%; margin: 0 auto 20px; }
+  .cta-input {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--white); padding: 16px 20px; border-radius: 3px; font-size: 15px;
+    font-family: var(--font-body); outline: none; transition: border-color 0.2s;
+  }
+  .cta-input:focus { border-color: var(--accent); }
+  .cta-input::placeholder { color: var(--muted); }
+  .cta-note { font-size: 12px; color: var(--muted); }
+  .cta-roles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+  .role-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 9px 18px; border-radius: 100px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    font-family: var(--font-body); transition: all 0.2s;
+  }
+  .role-btn:hover { border-color: rgba(0,229,255,0.4); color: var(--accent); }
+  .role-btn.active { background: var(--accent); color: var(--black); border-color: var(--accent); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); border-top: 1px solid var(--border);
+    padding: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { font-family: var(--font-head); font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+
+  /* ── HERO ENTRANCE ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content > * { animation: fadeUp 0.7s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.35s; }
+  .hero-type-line { animation-delay: 0.45s; }
+  .hero-actions { animation-delay: 0.55s; }
+  .hero-stats { animation: fadeUp 0.8s 0.65s ease both; }
+
+  /* ══════════════════════════════════════════════
+     RESPONSIVE — full mobile-first system
+  ══════════════════════════════════════════════ */
+
+  /* ── Tablet: 680–900px ── */
+  @media (max-width: 900px) {
+    /* Nav */
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+
+    /* Global section spacing */
+    section { padding: 80px 24px; }
+    .stats-band { padding: 60px 24px; }
+
+    /* Hero */
+    .hero { padding: 0 24px 72px; min-height: 100svh; }
+    .hero-stats { display: none; }
+    .hero-num { font-size: clamp(160px, 28vw, 280px); right: -10px; }
+    h1 { font-size: clamp(60px, 13vw, 100px); margin-bottom: 24px; }
+    .hero-sub { font-size: 16px; max-width: 100%; }
+    .hero-actions { gap: 12px; }
+    .btn-primary, .btn-secondary { padding: 14px 28px; font-size: 12px; }
+
+    /* Problem */
+    .problem-grid { grid-template-columns: 1fr; gap: 48px; }
+    .problem-visual { height: 360px; }
+    .hud-val { font-size: 22px; }
+
+    /* How it works */
+    .steps { grid-template-columns: 1fr; gap: 2px; }
+
+    /* Features */
+    .features-grid { grid-template-columns: 1fr; gap: 2px; }
+
+    /* Stats band */
+    .stats-band { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+    /* Experts */
+    .experts-grid { grid-template-columns: 1fr; gap: 24px; }
+    .expert-card { padding: 32px; }
+    .quote-text { font-size: 15px; }
+
+    /* Roadmap */
+    .roadmap-track { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .roadmap-track::before { display: none; }
+    .phase-name { font-size: 12px; }
+
+    /* CTA */
+    .cta-section { padding: 100px 24px; }
+    .cta-section h2 { font-size: clamp(48px, 10vw, 80px); }
+    .cta-form { flex-direction: column; gap: 10px; }
+    .cta-sub { font-size: 16px; }
+
+    /* Footer */
+    footer { padding: 36px 24px; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .footer-links { flex-wrap: wrap; gap: 16px; }
+  }
+
+  /* ── Mobile: ≤480px ── */
+  @media (max-width: 480px) {
+    /* Nav */
+    nav { padding: 14px 20px; }
+    .nav-cta { padding: 8px 16px; font-size: 11px; }
+
+    /* Global */
+    section { padding: 64px 20px; }
+    .stats-band { padding: 52px 20px; }
+
+    /* Hero */
+    .hero { padding: 0 20px 60px; }
+    h1 { font-size: clamp(52px, 16vw, 80px); line-height: 0.88; margin-bottom: 20px; }
+    .hero-eyebrow { font-size: 10px; margin-bottom: 16px; }
+    .hero-sub { font-size: 15px; line-height: 1.65; }
+    .hero-type-line { font-size: 11px; margin-bottom: 28px; }
+    .btn-primary, .btn-secondary { padding: 13px 24px; width: 100%; text-align: center; box-sizing: border-box; }
+    .hero-actions { flex-direction: column; gap: 10px; }
+    .hero-num { display: none; }
+
+    /* Section headings */
+    h2 { font-size: clamp(36px, 10vw, 56px); }
+    .section-label { font-size: 10px; }
+
+    /* Problem */
+    .problem-visual { height: 300px; }
+    .hud-val { font-size: 18px; }
+    .hud-label { font-size: 8px; }
+    .hud-sub { font-size: 9px; }
+    .hud-window { font-size: 8px; margin-top: 6px; }
+    .mesh-hud-tl { top: 12px; left: 12px; }
+    .mesh-hud-br { bottom: 12px; right: 12px; }
+    .mesh-click-hint { font-size: 9px; }
+    .issue-row { gap: 16px; padding: 22px 0; }
+    .issue-title { font-size: 14px; }
+    .issue-desc { font-size: 13px; }
+
+    /* How it works */
+    .step { padding: 36px 24px; }
+    .step-title { font-size: 22px; }
+    .step-desc { font-size: 14px; }
+
+    /* Feature cards */
+    .feature-card { padding: 28px 24px; }
+    .feature-title { font-size: 18px; }
+    .feature-desc { font-size: 13px; }
+    .feat-ui { margin-top: 18px; }
+    .feat-ui-inner { padding: 12px; }
+    .alert-title { font-size: 11px; }
+    .alert-sub { font-size: 10px; }
+    .alert-badge { font-size: 10px; }
+    .chart-bars { height: 44px; }
+
+    /* Stats band */
+    .stats-band { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+    .stat-label { font-size: 10px; letter-spacing: 0.04em; }
+
+    /* Experts */
+    .expert-card { padding: 24px; }
+    .quote-mark { font-size: 56px; margin-bottom: 16px; }
+    .quote-text { font-size: 14px; line-height: 1.65; }
+    .expert-name { font-size: 13px; }
+    .expert-title { font-size: 11px; }
+    .expert-avatar { width: 40px; height: 40px; font-size: 15px; }
+
+    /* Sports pills */
+    .sport-pill { font-size: 14px; padding: 9px 18px; }
+    .sports-row { gap: 8px; }
+
+    /* Roadmap */
+    .roadmap-track { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .phase-dot { width: 44px; height: 44px; font-size: 15px; margin-bottom: 12px; }
+    .phase-name { font-size: 11px; }
+    .phase-label { font-size: 10px; }
+
+    /* CTA */
+    .cta-section { padding: 80px 20px; }
+    .cta-section h2 { font-size: clamp(40px, 12vw, 64px); }
+    .cta-sub { font-size: 15px; margin-bottom: 32px; }
+    .cta-roles { gap: 6px; }
+    .role-btn { padding: 7px 14px; font-size: 11px; }
+    .cta-input { font-size: 14px; padding: 14px 16px; }
+    .btn-primary.mag-btn { padding: 14px 24px; }
+
+    /* Footer */
+    footer { padding: 28px 20px; }
+    .footer-links { gap: 12px; }
+    .footer-links a { font-size: 12px; }
+    .footer-copy { font-size: 11px; }
+
+    /* Reduce particle count hint for low-power devices */
+    #hero-canvas { opacity: 0.7; }
+  }
+
+  /* ── Preserve animations on capable devices ── */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-content > *, .hero-stats { animation: none; opacity: 1; transform: none; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+    .ticker-inner { animation: none; }
+    .mesh-status-dot { animation: none; }
+    @keyframes pulseDot { 0%,100% { box-shadow: none; } }
+  }
+  /* ── MOBILE MENU ── */
+  .burger-line {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--white); border-radius: 2px;
+    transition: transform 0.25s, opacity 0.2s;
+  }
+  #nav-toggle.open .burger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  #nav-toggle.open .burger-line:nth-child(2) { opacity: 0; }
+  #nav-toggle.open .burger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  #mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(8,10,13,0.98); backdrop-filter: blur(12px);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; padding: 24px;
+    opacity: 0; transition: opacity 0.25s;
+  }
+  #mobile-menu.open { opacity: 1; }
+  #mobile-menu a {
+    font-family: var(--font-head); font-size: 36px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    color: rgba(244,246,249,0.7); text-decoration: none;
+    padding: 10px 0; transition: color 0.2s;
+    width: 100%; text-align: center;
+  }
+  #mobile-menu a:hover { color: var(--accent); }
+  .mobile-menu-cta {
+    margin-top: 16px; background: var(--accent) !important;
+    color: var(--black) !important; padding: 14px 40px !important;
+    border-radius: 4px; font-size: 16px !important;
+  }
+  @media (max-width: 900px) {
+    #nav-toggle { display: flex !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="hero-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#home" class="logo">Safe<span>lete</span></a>
+  <ul id="nav-links">
+    <li><a href="#product">Product</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#partners">Partners</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="https://tally.so/r/q4oP5g" class="nav-cta mag-btn">Join Waitlist</a>
+    <button id="nav-toggle" aria-label="Open menu" style="display:none;background:none;border:none;padding:4px;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center">
+      <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+    </button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#product" onclick="closeMenu()">Product</a>
+  <a href="#technology" onclick="closeMenu()">Technology</a>
+  <a href="#science" onclick="closeMenu()">Science</a>
+  <a href="#partners" onclick="closeMenu()">Partners</a>
+  <a href="https://tally.so/r/q4oP5g" class="mobile-menu-cta" onclick="closeMenu()">Join Waitlist</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-num">01</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Smart Safety Ecosystem · Youth Sports</div>
+    <h1>
+      Every<br>
+      <em data-text="hit">hit</em><br>
+      <span class="line2">counts.</span>
+    </h1>
+    <p class="hero-sub">Most helmets absorb force. Safelete turns impact into insight — tracking exposure, flagging helmet wear, and giving parents real safety data when it matters most.</p>
+    <div class="hero-type-line">
+      <span id="hero-type-out"></span><span id="hero-cursor"></span>
+    </div>
+    <div class="hero-actions">
+      <a href="https://tally.so/r/q4oP5g" class="btn-primary mag-btn">Join the Waitlist</a>
+      <a href="#technology" class="btn-secondary mag-btn">See the Technology →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">$375M</div>
+      <div class="hero-stat-label">Spent on youth helmets yearly</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">74%</div>
+      <div class="hero-stat-label">Helmets with improper fit</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">0</div>
+      <div class="hero-stat-label">Real-time monitors in most helmets</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Football</span><span class="ticker-item">Lacrosse</span>
+    <span class="ticker-item">Hockey</span><span class="ticker-item">Boxing</span>
+    <span class="ticker-item">Cycling</span><span class="ticker-item">Skiing</span>
+    <span class="ticker-item">Baseball</span><span class="ticker-item">Skateboarding</span>
+    <span class="ticker-item">MMA</span><span class="ticker-item">Softball</span>
+    <span class="ticker-item">Football</span><span class="ticker-item">Lacrosse</span>
+    <span class="ticker-item">Hockey</span><span class="ticker-item">Boxing</span>
+    <span class="ticker-item">Cycling</span><span class="ticker-item">Skiing</span>
+    <span class="ticker-item">Baseball</span><span class="ticker-item">Skateboarding</span>
+    <span class="ticker-item">MMA</span><span class="ticker-item">Softball</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="section-label reveal">The Problem</div>
+  <h2 class="reveal">Helmets absorb <span class="text-accent">force.</span><br><span class="text-muted">They don't absorb data.</span></h2>
+  <div class="problem-grid">
+    <div class="problem-issues">
+      <div class="issue-row reveal" style="transition-delay:0.1s">
+        <div class="issue-num">01</div>
+        <div>
+          <div class="issue-title">No visibility into cumulative exposure</div>
+          <div class="issue-desc">Repeated lower-force impacts may not trigger immediate symptoms — but they can accumulate over a season without anyone tracking them. Without data, coaches and parents have no way to understand an athlete's total exposure load over time.</div>
+        </div>
+      </div>
+      <div class="issue-row reveal" style="transition-delay:0.2s">
+        <div class="issue-num">02</div>
+        <div>
+          <div class="issue-title">No real-time impact awareness</div>
+          <div class="issue-desc">Coaches and parents currently make return-to-play decisions without any objective impact data. There is no standardized way to know, in the moment, how significant a hit was — or how it fits into a broader pattern of exposure that day or that week.</div>
+        </div>
+      </div>
+      <div class="issue-row reveal" style="transition-delay:0.3s">
+        <div class="issue-num">03</div>
+        <div>
+          <div class="issue-title">Helmet wear goes untracked</div>
+          <div class="issue-desc">Helmets are frequently passed between athletes, bought secondhand, or used well past their intended lifespan. There is currently no data-driven way for families to know when a helmet's protective performance may have degraded.</div>
+        </div>
+      </div>
+      <div class="issue-row reveal" style="transition-delay:0.4s">
+        <div class="issue-num">04</div>
+        <div>
+          <div class="issue-title">Decisions made without data</div>
+          <div class="issue-desc">A helmet reduces impact force — it does not record it. It doesn't track exposure over time, flag patterns, or signal when something warrants a closer look. Families and coaches are making important safety decisions with less information than the situation deserves.</div>
+        </div>
+      </div>
+    </div>
+    <div class="problem-visual reveal" id="mesh-container" style="transition-delay:0.2s">
+      <div class="scan-lines-overlay"></div>
+      <canvas id="mesh-canvas"></canvas>
+
+      <!-- Status indicator -->
+      <div class="mesh-status-row">
+        <div class="mesh-status-dot"></div>
+        <span class="mesh-status-text">Monitoring active</span>
+      </div>
+
+      <!-- Top-left HUD: impact counter -->
+      <div class="mesh-hud mesh-hud-tl">
+        <div class="hud-label">Impact events logged</div>
+        <div class="hud-val" id="hud-count">0</div>
+        <div class="hud-sub">This session</div>
+        <div class="hud-window" id="hud-window">Rolling window · 0 min</div>
+      </div>
+
+      <!-- Bottom-right HUD: exposure level -->
+      <div class="mesh-hud mesh-hud-br">
+        <div class="hud-label">Cumulative exposure</div>
+        <div class="hud-val" id="hud-exposure">Low</div>
+        <div class="hud-sub" id="hud-exsub">Within normal range</div>
+      </div>
+
+      <div class="mesh-click-hint" id="mesh-hint">Click to simulate impact</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="product">
+  <div class="section-label reveal">How It Works</div>
+  <h2 class="reveal">Three steps.<br><span class="text-accent">One safer game.</span></h2>
+  <div class="steps">
+    <div class="step reveal" style="transition-delay:0.1s">
+      <div class="step-num">1</div>
+      <div class="step-icon">🛡️</div>
+      <div class="step-accent-line"></div>
+      <div class="step-title">Liner Inside</div>
+      <div class="step-desc">Slide the Safelete liner into any existing youth helmet — no new gear, no special hardware, no disruption to your athlete's routine. Embedded piezoelectric sensors and accelerometers begin monitoring the moment they step on the field.</div>
+    </div>
+    <div class="step reveal" style="transition-delay:0.22s">
+      <div class="step-num">2</div>
+      <div class="step-icon">📡</div>
+      <div class="step-accent-line"></div>
+      <div class="step-title">Data Captured</div>
+      <div class="step-desc">Every impact is logged, measured, and contextualized. The system distinguishes real hits from routine movement — running, jumping, incidental contact — so every alert means something. Cumulative exposure is tracked across the full season, building a picture over time that a single game can never show.</div>
+    </div>
+    <div class="step reveal" style="transition-delay:0.34s">
+      <div class="step-num">3</div>
+      <div class="step-icon">📱</div>
+      <div class="step-accent-line"></div>
+      <div class="step-title">Parents Informed</div>
+      <div class="step-desc">The moment a significant impact occurs, parents and coaches receive an instant notification. The app dashboard shows impact history, cumulative exposure trends, helmet condition scores, and plain-language safety recommendations — no medical degree required to understand it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="technology">
+  <div class="section-label reveal">Core Features</div>
+  <h2 class="reveal">Built for the<br><span class="text-accent">long game.</span></h2>
+  <div class="features-grid">
+    <div class="feature-card reveal" style="transition-delay:0.05s">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">Real-Time Impact Alerts</div>
+      <div class="feature-desc">The second a significant hit lands, parents and coaches receive a push notification — not a report after the game. Right then, on the sideline, when it still matters.</div>
+      <div class="feat-ui">
+        <div class="feat-ui-bar">
+          <span class="ui-dot ui-dot-r"></span><span class="ui-dot ui-dot-y"></span><span class="ui-dot ui-dot-g"></span>
+          <span style="font-size:10px;color:var(--muted);margin-left:4px;letter-spacing:.04em">Safelete · Live</span>
+        </div>
+        <div class="feat-ui-inner">
+          <div class="alert-row">
+            <div class="alert-pulse"><div class="alert-dot-inner"></div></div>
+            <div class="alert-body">
+              <div class="alert-title">High impact detected</div>
+              <div class="alert-sub">Athlete check recommended</div>
+            </div>
+            <div class="alert-badge">72g</div>
+          </div>
+          <div class="alert-meta">
+            <span class="alert-meta-item">Today · 2:14 PM</span>
+            <span class="alert-meta-val">Q3 · 4 min remaining</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card reveal" style="transition-delay:0.12s">
+      <span class="feature-icon">📊</span>
+      <div class="feature-title">Cumulative Exposure Tracking</div>
+      <div class="feature-desc">One hit doesn't tell the whole story. Safelete tracks rolling impact windows across an entire season — surfacing patterns that no single event could reveal.</div>
+      <div class="feat-ui">
+        <div class="feat-ui-bar">
+          <span class="ui-dot ui-dot-r"></span><span class="ui-dot ui-dot-y"></span><span class="ui-dot ui-dot-g"></span>
+          <span style="font-size:10px;color:var(--muted);margin-left:4px;letter-spacing:.04em">Exposure · Season view</span>
+        </div>
+        <div class="feat-ui-inner">
+          <div class="chart-header">
+            <span class="chart-label">Impact load</span>
+            <span class="chart-window">7-day rolling window</span>
+          </div>
+          <div class="chart-bars" id="exposure-bars">
+            <div class="bar-col"><div class="bar-fill-animated" style="height:0" data-h="28px"></div><span class="bar-day">M</span></div>
+            <div class="bar-col"><div class="bar-fill-animated" style="height:0" data-h="36px"></div><span class="bar-day">T</span></div>
+            <div class="bar-col"><div class="bar-fill-animated" style="height:0" data-h="18px"></div><span class="bar-day">W</span></div>
+            <div class="bar-col"><div class="bar-fill-animated elevated" style="height:0" data-h="44px"></div><span class="bar-day">T</span></div>
+            <div class="bar-col"><div class="bar-fill-animated" style="height:0" data-h="22px"></div><span class="bar-day">F</span></div>
+            <div class="bar-col"><div class="bar-fill-animated high" style="height:0" data-h="52px"></div><span class="bar-day">S</span></div>
+            <div class="bar-col"><div class="bar-fill-animated" style="height:0" data-h="12px"></div><span class="bar-day">S</span></div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:rgba(0,229,255,0.3)"></span>Low</div>
+            <div class="legend-item"><span class="legend-dot" style="background:rgba(0,229,255,0.5)"></span>Medium</div>
+            <div class="legend-item"><span class="legend-dot" style="background:rgba(124,143,168,0.7)"></span>Elevated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card reveal" style="transition-delay:0.19s">
+      <span class="feature-icon">🔄</span>
+      <div class="feature-title">Helmet Replacement Intelligence</div>
+      <div class="feature-desc">Know exactly when a helmet has absorbed its share. Data-driven replacement recommendations remove the guesswork from one of the most consequential decisions a sports family makes.</div>
+      <div class="feat-ui" style="background:rgba(8,10,13,0.85);border-color:rgba(255,255,255,0.05)">
+        <div class="feat-ui-bar" style="background:rgba(255,255,255,0.015)">
+          <span class="ui-dot ui-dot-r"></span><span class="ui-dot ui-dot-y"></span><span class="ui-dot" style="background:rgba(255,255,255,0.1)"></span>
+          <span style="font-size:10px;color:var(--muted);margin-left:4px;letter-spacing:.04em">Helmet Status</span>
+        </div>
+        <div class="feat-ui-inner">
+          <div class="helmet-status-row">
+            <span class="helmet-status-label">Wear Level</span>
+            <span class="helmet-status-val">78%</span>
+          </div>
+          <div class="helmet-track"><div class="helmet-fill" id="helmet-fill" data-w="78%"></div></div>
+          <div class="helmet-model">Riddell SpeedFlex · Since Aug 2022 · 3 seasons</div>
+          <div class="helmet-reco">
+            <div class="helmet-reco-dot"></div>
+            <div class="helmet-reco-text">Replacement recommended within this season based on cumulative impact exposure.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card reveal" style="transition-delay:0.26s">
+      <span class="feature-icon">🎯</span>
+      <div class="feature-title">False Positive Filtering</div>
+      <div class="feature-desc">Advanced signal processing filters out the noise. Every alert is earned — so when one comes through, you know it's real.</div>
+      <div class="feat-ui">
+        <div class="feat-ui-bar">
+          <span class="ui-dot ui-dot-r"></span><span class="ui-dot ui-dot-y"></span><span class="ui-dot ui-dot-g"></span>
+          <span style="font-size:10px;color:var(--muted);margin-left:4px;letter-spacing:.04em">Signal classifier · Live</span>
+        </div>
+        <div class="feat-ui-inner">
+          <div class="filter-row noise">
+            <div class="filter-left">
+              <div class="filter-icon-wrap">🏃</div>
+              <span class="filter-name">Running</span>
+            </div>
+            <span class="filter-tag tag-filtered">Filtered</span>
+          </div>
+          <div class="filter-row noise">
+            <div class="filter-left">
+              <div class="filter-icon-wrap">🤸</div>
+              <span class="filter-name">Normal movement</span>
+            </div>
+            <span class="filter-tag tag-filtered">Filtered</span>
+          </div>
+          <div class="filter-divider"></div>
+          <div class="filter-row impact">
+            <div class="filter-left">
+              <div class="filter-icon-wrap">⚡</div>
+              <span class="filter-name">Impact · 72g</span>
+            </div>
+            <span class="filter-tag tag-alert">Alert sent</span>
+          </div>
+          <div class="filter-summary" style="margin-top:10px">
+            <span class="filter-summary-item">Events today</span>
+            <span class="filter-summary-val">48 filtered · 1 alert</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card reveal" style="transition-delay:0.33s">
+      <span class="feature-icon">🔗</span>
+      <div class="feature-title">Cross-Sport Compatible</div>
+      <div class="feature-desc">One liner. Any helmet. Football, hockey, lacrosse, cycling, skiing, baseball, MMA — the modular design adapts to the sport, not the other way around. One system tracks exposure across every season.</div>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.4s">
+      <span class="feature-icon">🌱</span>
+      <div class="feature-title">Sustainability Built In</div>
+      <div class="feature-desc">Trade-in programs, refurbished certified helmets, and recycling partnerships mean your family's upgrade doesn't become someone else's hazard. Safer equipment. Less waste. A cycle that works.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band" id="stats-band">
+  <div>
+    <div class="stat-num" data-target="375" data-prefix="$" data-suffix="M">$0M</div>
+    <div class="stat-label">Annual market. Almost none spent on monitoring.</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="74" data-suffix="%">0%</div>
+    <div class="stat-label">Youth helmets that don't fit properly</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="10" data-suffix="+">0+</div>
+    <div class="stat-label">High-impact sports. One liner covers all.</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="0" data-suffix="">0</div>
+    <div class="stat-label">Real-time monitors in most youth helmets</div>
+  </div>
+</div>
+
+<!-- EXPERTS -->
+<section class="experts" id="science">
+  <div class="section-label reveal">Expert Validation</div>
+  <h2 class="reveal">Backed by the<br><span class="text-accent">best in the field.</span></h2>
+  <p class="reveal" style="font-size:17px;color:var(--muted);max-width:620px;width:100%;line-height:1.8;margin-bottom:48px;transition-delay:0.1s">Safelete was developed with input from neurologists, pediatric health researchers, and technology leaders who have helped shape its clinical positioning, product direction, and data strategy from the beginning.</p>
+  <div class="experts-grid">
+    <div class="expert-card reveal" style="transition-delay:0.15s">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Repeated lower-force impacts are an area of active research and growing clinical interest. Having better data on cumulative exposure — across a full season, not just a single game — gives families and clinicians a more complete picture when making decisions about athlete safety and monitoring.</p>
+      <div class="expert-info">
+        <div class="expert-avatar">RW</div>
+        <div>
+          <div class="expert-name">Dr. Robert Wolff</div>
+          <div class="expert-title">Pediatric Neurologist · Assistant Professor of Neurology, Harvard Medical School · Director, Neurology Ambulatory Network, Boston Children's Hospital</div>
+        </div>
+      </div>
+    </div>
+    <div class="expert-card reveal" style="transition-delay:0.28s">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">The hardware is the entry point. The data infrastructure is the long-term value. Rolling impact windows, cumulative exposure analytics, and league-wide safety intelligence — that's what will define the next generation of sports safety platforms.</p>
+      <div class="expert-info">
+        <div class="expert-avatar">KL</div>
+        <div>
+          <div class="expert-name">Kevin Lo</div>
+          <div class="expert-title">Former President, Genalyte · Former Executive, Facebook & Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="sports">
+  <div class="section-label reveal">Sport Compatibility</div>
+  <h2 class="reveal">One liner.<br><span class="text-accent">Every helmet.</span></h2>
+  <p class="reveal" style="font-size:17px;color:var(--muted);max-width:580px;width:100%;line-height:1.8;margin-bottom:40px;transition-delay:0.08s">Safelete's modular design means it doesn't belong to any single sport. It belongs to any athlete who wears a helmet — from youth football leagues to high school hockey to weekend cycling trails.</p>
+  <div class="sports-row reveal" style="transition-delay:0.15s">
+    <div class="sport-pill active">Football</div>
+    <div class="sport-pill">Hockey</div>
+    <div class="sport-pill">Lacrosse</div>
+    <div class="sport-pill">Boxing</div>
+    <div class="sport-pill">Cycling</div>
+    <div class="sport-pill">Skiing</div>
+    <div class="sport-pill">Baseball</div>
+    <div class="sport-pill">Softball</div>
+    <div class="sport-pill">Skateboarding</div>
+    <div class="sport-pill">MMA</div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="partners">
+  <div class="section-label reveal">Roadmap</div>
+  <h2 class="reveal">Where we're<br><span class="text-accent">headed.</span></h2>
+  <div class="roadmap-track">
+    <div class="phase done reveal" style="transition-delay:0.05s">
+      <div class="phase-dot">1</div>
+      <div class="phase-label">Complete</div>
+      <div class="phase-name">Sensor system & liner hardware validated and field-tested</div>
+    </div>
+    <div class="phase active reveal" style="transition-delay:0.15s">
+      <div class="phase-dot">2</div>
+      <div class="phase-label">In Progress</div>
+      <div class="phase-name">Flutter/Dart app ecosystem — alerts, dashboards, analytics</div>
+    </div>
+    <div class="phase future reveal" style="transition-delay:0.25s">
+      <div class="phase-dot">3</div>
+      <div class="phase-label">Next</div>
+      <div class="phase-name">School & youth league pilot programs</div>
+    </div>
+    <div class="phase future reveal" style="transition-delay:0.35s">
+      <div class="phase-dot">4</div>
+      <div class="phase-label">Planned</div>
+      <div class="phase-name">OEM integrations & co-branded helmet lines</div>
+    </div>
+    <div class="phase future reveal" style="transition-delay:0.45s">
+      <div class="phase-dot">5</div>
+      <div class="phase-label">Planned</div>
+      <div class="phase-name">Native smart helmet systems — no insert required</div>
+    </div>
+    <div class="phase future reveal" style="transition-delay:0.55s">
+      <div class="phase-dot">6</div>
+      <div class="phase-label">Vision</div>
+      <div class="phase-name">"Certified by Safelete" — the industry safety standard</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="waitlist">
+  <div style="position:relative;z-index:1;">
+    <div class="section-label reveal">Get Early Access</div>
+    <h2 class="reveal">Stay<br><span class="text-accent">informed.</span></h2>
+    <p class="cta-sub reveal" style="transition-delay:0.1s">Safelete is in active development. Be the first to know when it's ready — and help shape what it becomes.</p>
+    <div class="cta-roles reveal" style="transition-delay:0.15s">
+      <button class="role-btn active" onclick="setRole(this)">Parent</button>
+      <button class="role-btn" onclick="setRole(this)">Coach / Trainer</button>
+      <button class="role-btn" onclick="setRole(this)">League or School</button>
+      <button class="role-btn" onclick="setRole(this)">Investor / Partner</button>
+    </div>
+    <div class="cta-form reveal" style="transition-delay:0.2s">
+      <input type="email" class="cta-input" placeholder="Enter your email address">
+      <a href="https://tally.so/r/q4oP5g" class="btn-primary mag-btn" style="white-space:nowrap;">Join Waitlist</a>
+    </div>
+    <p class="cta-note reveal" style="transition-delay:0.3s">No spam. No commitment. Early access to better impact awareness.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Safe<span>lete</span></div>
+  <div class="footer-links">
+    <a href="#product">Product</a>
+    <a href="#technology">Technology</a>
+    <a href="#science">Science</a>
+    <a href="#partners">Partners</a>
+    <a href="#waitlist">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Safelete · Created by Brian Cho · Building smarter safety awareness for youth sports.</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+//  1. PARTICLE CANVAS — hero background
+// ══════════════════════════════════════════════
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+const hero = document.getElementById('home');
+let mouse = { x: -999, y: -999 };
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+let particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 1.4 + 0.4,
+    burst: false, life: 0, maxLife: 0
+  });
+}
+
+hero.addEventListener('mousemove', e => {
+  mouse.x = e.clientX; mouse.y = e.clientY;
+});
+hero.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => {
+    if (p.burst) { p.life--; if (p.life <= 0) return false; }
+    const dx = p.x - mouse.x, dy = p.y - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 100 && dist > 0) { p.vx += (dx / dist) * 0.18; p.vy += (dy / dist) * 0.18; }
+    if (!p.burst) { p.vx *= 0.99; p.vy *= 0.99; }
+    p.x += p.vx; p.y += p.vy;
+    if (!p.burst) {
+      if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+    }
+    const alpha = p.burst ? (p.life / p.maxLife) * 0.9 : 0.35;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.burst ? `rgba(0,229,255,${alpha})` : `rgba(0,229,255,${alpha})`;
+    ctx.fill();
+    return true;
+  });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ══════════════════════════════════════════════
+//  3. TYPEWRITER — hero cycling phrases
+// ══════════════════════════════════════════════
+const phrases = [
+  'Every impact logged.',
+  'Every parent informed.',
+  'Every helmet monitored.',
+  'Every season tracked.'
+];
+let pIdx = 0, cIdx = 0, deleting = false;
+const typeOut = document.getElementById('hero-type-out');
+
+function typeStep() {
+  const phrase = phrases[pIdx];
+  if (!deleting) {
+    typeOut.textContent = phrase.slice(0, cIdx + 1); cIdx++;
+    if (cIdx === phrase.length) { deleting = true; setTimeout(typeStep, 1800); return; }
+  } else {
+    typeOut.textContent = phrase.slice(0, cIdx - 1); cIdx--;
+    if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(typeStep, 400); return; }
+  }
+  setTimeout(typeStep, deleting ? 38 : 68);
+}
+setTimeout(typeStep, 1200);
+
+// ══════════════════════════════════════════════
+//  4. MAGNETIC BUTTONS
+// ══════════════════════════════════════════════
+document.querySelectorAll('.mag-btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) / r.width * 14;
+    const y = (e.clientY - r.top - r.height / 2) / r.height * 8;
+    btn.style.transform = `translate(${x}px,${y}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+// ══════════════════════════════════════════════
+//  5. NEURAL MESH — problem section
+// ══════════════════════════════════════════════
+(function() {
+  const container = document.getElementById('mesh-container');
+  const canvas = document.getElementById('mesh-canvas');
+  const ctx = canvas.getContext('2d');
+  const hudCount = document.getElementById('hud-count');
+  const hudWindow = document.getElementById('hud-window');
+  const hudExposure = document.getElementById('hud-exposure');
+  const hudExSub = document.getElementById('hud-exsub');
+  const hint = document.getElementById('mesh-hint');
+
+  // ── sizing ──
+  let W, H;
+  function resize() {
+    W = canvas.width = container.offsetWidth;
+    H = canvas.height = container.offsetHeight;
+    buildMesh();
+  }
+
+  // ── mesh nodes — stylised brain silhouette distribution ──
+  const NODE_COUNT = 62;
+  let nodes = [], edges = [];
+
+  function brainPoint(i, total) {
+    // distribute nodes roughly in a brain-lobe shape using parametric offsets
+    const t = (i / total) * Math.PI * 2;
+    const lobe = i < total * 0.55 ? 1 : -1; // left / right hemisphere bias
+    const rx = 0.34 + 0.06 * Math.sin(t * 3);
+    const ry = 0.28 + 0.05 * Math.cos(t * 2);
+    const cx = 0.5 + lobe * 0.04;
+    const cy = 0.46;
+    const jx = (Math.random() - 0.5) * 0.12;
+    const jy = (Math.random() - 0.5) * 0.10;
+    return {
+      x: W * (cx + rx * Math.cos(t) + jx),
+      y: H * (cy + ry * Math.sin(t) * 0.85 + jy)
+    };
+  }
+
+  function buildMesh() {
+    nodes = [];
+    edges = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const p = brainPoint(i, NODE_COUNT);
+      nodes.push({
+        x: p.x, y: p.y,
+        baseX: p.x, baseY: p.y,
+        r: Math.random() * 1.4 + 1.2,
+        glow: 0,        // 0–1 glow intensity
+        heat: 0,        // cumulative heat 0–1
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: (Math.random() - 0.5) * 0.18,
+      });
+    }
+    // connect nearby nodes (Delaunay-ish: nearest 3–4 neighbours)
+    edges = [];
+    const EDGE_DIST = W * 0.22;
+    for (let i = 0; i < nodes.length; i++) {
+      const dists = [];
+      for (let j = 0; j < nodes.length; j++) {
+        if (i === j) continue;
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        dists.push({ j, d: Math.sqrt(dx * dx + dy * dy) });
+      }
+      dists.sort((a, b) => a.d - b.d);
+      for (let k = 0; k < 4; k++) {
+        if (dists[k].d < EDGE_DIST) {
+          const a = Math.min(i, dists[k].j), b = Math.max(i, dists[k].j);
+          if (!edges.some(e => e.a === a && e.b === b)) {
+            edges.push({ a, b, pulse: 0 });
+          }
+        }
+      }
+    }
+  }
+
+  // ── impact state ──
+  let impactCount = 0;
+  let sessionStart = Date.now();
+  let autoInterval;
+  let hintHidden = false;
+
+  const EXPOSURE_LEVELS = [
+    { max: 4,  label: 'Low',      sub: 'Within normal range',          cls: '' },
+    { max: 9,  label: 'Moderate', sub: 'Accumulation pattern detected', cls: '' },
+    { max: 15, label: 'Elevated', sub: 'Review recommended',            cls: 'elevated' },
+    { max: Infinity, label: 'High', sub: 'Consult your care team',      cls: 'elevated' },
+  ];
+
+  function updateHUD() {
+    hudCount.textContent = impactCount;
+    const mins = Math.floor((Date.now() - sessionStart) / 60000);
+    hudWindow.textContent = `Rolling window · ${mins < 1 ? '<1' : mins} min`;
+
+    const lev = EXPOSURE_LEVELS.find(l => impactCount <= l.max);
+    hudExposure.textContent = lev.label;
+    hudExSub.textContent = lev.sub;
+    hudExposure.className = 'hud-val' + (lev.cls ? ' ' + lev.cls : '');
+  }
+
+  function triggerImpact(x, y) {
+    impactCount++;
+    if (!hintHidden) { hint.style.opacity = '0'; hintHidden = true; }
+    updateHUD();
+
+    // find closest node to click point, radiate outward
+    let closest = 0, minD = Infinity;
+    nodes.forEach((n, i) => {
+      const d = Math.hypot(n.x - x, n.y - y);
+      if (d < minD) { minD = d; closest = i; }
+    });
+
+    // BFS ripple outward from closest node
+    const visited = new Set([closest]);
+    let frontier = [closest];
+    let wave = 0;
+
+    function propagate() {
+      if (frontier.length === 0) return;
+      const next = [];
+      frontier.forEach(ni => {
+        nodes[ni].glow = 1;
+        nodes[ni].heat = Math.min(1, nodes[ni].heat + 0.18);
+        // pulse connected edges
+        edges.forEach(e => {
+          if (e.a === ni || e.b === ni) e.pulse = 1;
+          const nb = e.a === ni ? e.b : (e.b === ni ? e.a : -1);
+          if (nb >= 0 && !visited.has(nb)) { visited.add(nb); next.push(nb); }
+        });
+      });
+      frontier = next;
+      wave++;
+      if (wave < 5) setTimeout(propagate, 80);
+    }
+    propagate();
+  }
+
+  container.addEventListener('click', e => {
+    const r = canvas.getBoundingClientRect();
+    triggerImpact(e.clientX - r.left, e.clientY - r.top);
+  });
+
+  // auto-pulse every 3.5s when in view
+  let inView = false;
+  const meshObs = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    if (inView && !autoInterval) {
+      autoInterval = setInterval(() => {
+        if (!inView) return;
+        const cx = W * (0.3 + Math.random() * 0.4);
+        const cy = H * (0.25 + Math.random() * 0.5);
+        triggerImpact(cx, cy);
+      }, 3500);
+    }
+  }, { threshold: 0.4 });
+  meshObs.observe(container);
+
+  // ── render loop ──
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // ambient radial glow centre
+    const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W * 0.55);
+    grad.addColorStop(0, 'rgba(0,229,255,0.04)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // ── edges ──
+    edges.forEach(e => {
+      const a = nodes[e.a], b = nodes[e.b];
+      const avgHeat = (a.heat + b.heat) * 0.5;
+      const avgGlow = (a.glow + b.glow) * 0.5;
+      const pulse = e.pulse;
+
+      // base alpha from heat accumulation
+      const baseAlpha = 0.07 + avgHeat * 0.18;
+      const pulseAlpha = pulse * 0.55;
+
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+
+      if (avgGlow > 0.05 || pulse > 0.05) {
+        // glowing edge — interpolate cyan → slate depending on heat
+        const r = Math.round(0 + avgHeat * 124);
+        const g = Math.round(229 - avgHeat * 86);
+        const bv = Math.round(255 - avgHeat * 87);
+        ctx.strokeStyle = `rgba(${r},${g},${bv},${baseAlpha + pulseAlpha})`;
+        ctx.lineWidth = 0.8 + pulse * 1.2;
+      } else {
+        ctx.strokeStyle = `rgba(255,255,255,${baseAlpha})`;
+        ctx.lineWidth = 0.5;
+      }
+      ctx.stroke();
+
+      // decay pulse
+      e.pulse *= 0.88;
+    });
+
+    // ── nodes ──
+    nodes.forEach(n => {
+      // gentle drift
+      n.x += n.vx;
+      n.y += n.vy;
+      const dx = n.x - n.baseX, dy = n.y - n.baseY;
+      if (Math.abs(dx) > 18) n.vx *= -1;
+      if (Math.abs(dy) > 14) n.vy *= -1;
+
+      const g = n.glow;
+      const h = n.heat;
+
+      if (g > 0.05) {
+        // outer glow ring
+        const glowR = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 14 + g * 8);
+        const r = Math.round(0 + h * 124);
+        const gv = Math.round(229 - h * 86);
+        const bv = Math.round(255 - h * 87);
+        glowR.addColorStop(0, `rgba(${r},${gv},${bv},${g * 0.5})`);
+        glowR.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glowR;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 14 + g * 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // node core — heat shifts cyan → slate-blue
+      const cr = Math.round(0 + h * 124);
+      const cg = Math.round(229 - h * 86);
+      const cb = Math.round(255 - h * 87);
+      const alpha = 0.5 + g * 0.5;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + g * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha})`;
+      ctx.fill();
+
+      // decay glow
+      n.glow *= 0.92;
+      // heat decays very slowly — accumulates visibly over impacts
+      n.heat *= 0.998;
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  updateHUD();
+  draw();
+
+  // tick HUD window timer every 30s
+  setInterval(updateHUD, 30000);
+})();
+
+// ══════════════════════════════════════════════
+//  6. SCROLL REVEAL — all .reveal elements
+// ══════════════════════════════════════════════
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ══════════════════════════════════════════════
+//  7. ANIMATED COUNTERS — stats band
+// ══════════════════════════════════════════════
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+function animateCounter(el, target, prefix, suffix, duration) {
+  const start = performance.now();
+  function frame(now) {
+    const t = Math.min((now - start) / duration, 1);
+    el.textContent = (prefix || '') + Math.round(easeOut(t) * target) + (suffix || '');
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        animateCounter(el, target, prefix, suffix, 1400);
+      });
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+statsObserver.observe(document.getElementById('stats-band'));
+
+// ══════════════════════════════════════════════
+//  8. SPORT PILL TOGGLE
+// ══════════════════════════════════════════════
+document.querySelectorAll('.sport-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.sport-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+
+// ══════════════════════════════════════════════
+//  9. SCROLL-BASED NAV
+// ══════════════════════════════════════════════
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 80
+    ? 'rgba(8,10,13,0.97)'
+    : 'linear-gradient(to bottom, rgba(8,10,13,0.95), transparent)';
+}, { passive: true });
+
+// ══════════════════════════════════════════════
+//  10. CANVAS CLICK BURST on hero
+// ══════════════════════════════════════════════
+hero.addEventListener('click', e => {
+  for (let i = 0; i < 24; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1.5;
+    particles.push({
+      x: e.clientX, y: e.clientY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      r: Math.random() * 2.5 + 0.8,
+      burst: true, life: 70 + Math.random() * 40,
+      maxLife: 110
+    });
+  }
+});
+
+// ══════════════════════════════════════════════
+//  11. FEATURE DASHBOARD ANIMATIONS
+// ══════════════════════════════════════════════
+const dashObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const card = entry.target;
+
+    // Animate exposure bars
+    card.querySelectorAll('.bar-fill-animated[data-h]').forEach((bar, i) => {
+      setTimeout(() => { bar.style.height = bar.dataset.h; }, i * 90);
+    });
+
+    // Animate helmet fill bar
+    const hFill = card.querySelector('.helmet-fill[data-w]');
+    if (hFill) {
+      setTimeout(() => { hFill.style.width = hFill.dataset.w; }, 200);
+    }
+
+    dashObserver.unobserve(card);
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.feature-card').forEach(c => dashObserver.observe(c));
+
+
+function setRole(btn) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+//  13. MOBILE HAMBURGER MENU
+// ══════════════════════════════════════════════
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function openMenu() {
+  mobileMenu.style.display = 'flex';
+  requestAnimationFrame(() => mobileMenu.classList.add('open'));
+  navToggle.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  navToggle.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { mobileMenu.style.display = 'none'; }, 260);
+}
+navToggle.addEventListener('click', () => {
+  mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+});
+</script>
+</body>
+</html>
